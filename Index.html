@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selector de Películas Gratis 🆓</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #1c1c1c;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #ff99cc;
+    }
+
+    input {
+      padding: 10px;
+      width: 300px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      width: 300px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    li {
+      padding: 10px;
+      background: #333;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    li:hover {
+      background: #ff99cc;
+      color: #000;
+    }
+
+    video {
+      margin-top: 20px;
+      width: 80%;
+      max-width: 720px;
+      border-radius: 10px;
+      border: 3px solid #ff99cc;
+      box-shadow: 0 0 20px #ff99cc;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Selector de Películas Gratis 🆓</h1>
+  <input type="text" id="buscador" placeholder="Busca tu película...">
+
+  <ul id="listaPeliculas">
+    <li data-video="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4">Princesa Animada 1</li>
+    <li data-video="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4">Princesa Animada 2</li>
+    <li data-video="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4">Princesa Aventura 3</li>
+    <li data-video="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4">Princesa Magia 4</li>
+  </ul>
+
+  <video id="pelicula" controls>
+    <source src="" type="video/mp4">
+    Tu navegador no soporta video HTML5.
+  </video>
+
+  <script>
+    const buscador = document.getElementById('buscador');
+    const listaPeliculas = document.getElementById('listaPeliculas');
+    const video = document.getElementById('pelicula');
+
+    // Filtrar películas por buscador
+    buscador.addEventListener('input', () => {
+      const filtro = buscador.value.toLowerCase();
+      Array.from(listaPeliculas.children).forEach(li => {
+        if (li.textContent.toLowerCase().includes(filtro)) {
+          li.style.display = 'block';
+        } else {
+          li.style.display = 'none';
+        }
+      });
+    });
+
+    // Reproducir video al hacer click en la película
+    Array.from(listaPeliculas.children).forEach(li => {
+      li.addEventListener('click', () => {
+        const url = li.getAttribute('data-video');
+        video.src = url;
+        video.style.display = 'block';
+        video.play();
+      });
+    });
+  </script>
+</body>
+</html>
